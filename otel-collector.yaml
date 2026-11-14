@@ -1,5 +1,5 @@
 # Local OpenTelemetry Collector: apps send OTLP to localhost:4317 (gRPC) or :4318 (HTTP);
-# everything is forwarded to Honeycomb. The debug exporter echoes a summary to the collector log.
+# everything is forwarded to Honeycomb. The debug exporter echoes each item to the collector log.
 receivers:
   otlp:
     protocols:
@@ -25,7 +25,7 @@ exporters:
     headers:
       x-honeycomb-team: ${env:HONEYCOMB_API_KEY}
   debug:
-    verbosity: basic
+    verbosity: detailed   # prints every span/metric/log; set to basic once data flows
 
 service:
   pipelines:
